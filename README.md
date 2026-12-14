@@ -1,4 +1,4 @@
-# NeuroScan AI v3.0
+# NeuroScan AI 
 
 **Explainable brain MRI tumour segmentation and classification — research implementation and Streamlit demo**
 
