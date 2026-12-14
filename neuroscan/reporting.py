@@ -192,7 +192,7 @@ def generate_report(result: AnalysisResult, gradcam_overlay_png: Optional[bytes]
         [
             ["AI impression",        prediction_key.upper()],
             ["Ensemble confidence",  f"{result.confidence * 100:.2f}%"],
-            ["Risk stratum",         risk],
+            ["Class-associated display label (not clinical risk)", risk],
             ["Predictive uncertainty", f"σ = {result.uncertainty:.4f} ({result.uncertainty_level})"],
         ],
         [4.6 * cm, 12.4 * cm],
