@@ -425,14 +425,15 @@ def render_dashboard(artifact_dir: str) -> None:
             )
 
     with col_r:
-        st.markdown('<div class="section-header">📊 Tumour Classes</div>', unsafe_allow_html=True)
+        st.markdown('<div class="section-header">📊 Class Labels</div>', unsafe_allow_html=True)
 
         class_info = {
-            "🔴 Glioma":      ("HIGH risk",   "Most common primary brain tumour (glial cells)"),
-            "🟠 Meningioma":  ("MEDIUM risk",  "Typically benign, arises from meninges"),
-            "🟢 No Tumor":    ("LOW risk",     "No tumour features detected in this image"),
-            "🔵 Pituitary":   ("MEDIUM risk",  "Benign pituitary gland adenoma"),
+            "🔴 Glioma":      ("HIGH · display label",   "Fixed class-associated label; not a clinical risk estimate."),
+            "🟠 Meningioma":  ("MEDIUM · display label",  "Fixed class-associated label; not a clinical risk estimate."),
+            "🟢 No Tumor":    ("LOW · display label",     "Fixed class-associated label; not a clinical risk estimate."),
+            "🔵 Pituitary":   ("MEDIUM · display label",  "Fixed class-associated label; not a clinical risk estimate."),
         }
+        st.caption("Display categories are fixed labels, not clinically validated risk estimates.")
         for cls, (risk, desc) in class_info.items():
             st.markdown(f"**{cls}** — {risk}")
             st.caption(desc)
@@ -678,7 +679,7 @@ def _render_results_from_session() -> None:
         f'<div style="font-size:1.4rem; font-weight:700;" class="{unc_css}">{result.uncertainty_level.upper()}</div>'
         f'</td>'
         f'<td style="padding:0.5rem;">'
-        f'<div style="color:#90a4ae; font-size:0.78rem; text-transform:uppercase; letter-spacing:1px;">Model Risk Category</div>'
+        f'<div style="color:#90a4ae; font-size:0.78rem; text-transform:uppercase; letter-spacing:1px;">Class-Associated Display Label</div>'
         f'<div style="font-size:1.4rem; font-weight:700; color:{RISK_COLOUR[risk]};">{risk}</div>'
         f'</td>'
         f'</tr>'
