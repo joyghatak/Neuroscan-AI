@@ -10,6 +10,12 @@
   <strong>Research & demonstration use only · Not a medical device · Not for clinical decision-making</strong>
 </p>
 
+<p align="center">
+  <a href="https://neuroscan-ai-joy.streamlit.app/"><strong>🚀 Open the Live Streamlit Demo</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/joyghatak/Neuroscan-AI/blob/main/NeuroScan_V3.ipynb">Research Notebook</a>
+</p>
+
 NeuroScan AI is an experimental computer-vision project that combines brain-region preprocessing, Attention U-Net segmentation, EfficientNet-B0 classification, uncertainty estimation, test-time augmentation (TTA), Grad-CAM visualisation, and PDF report generation in a Streamlit application.
 
 The repository contains the research notebook, an inference package, the Streamlit interface, model checkpoints, evaluation artefacts, and Windows launch scripts.
@@ -375,6 +381,10 @@ For a reproduction attempt:
 The committed run metadata records seed 42 and deterministic cuDNN settings. Reproducibility can still depend on software versions, hardware, and the dataset copy.
 
 ## Limitations and responsible use
+
+### Important interpretation note
+
+The interface also displays a **class-associated category** (currently mapped as Glioma → HIGH, Meningioma → MEDIUM, Pituitary → MEDIUM, and No Tumour → LOW). This is a fixed presentation mapping in the application, **not a learned risk model, a calibrated probability of clinical harm, or a validated clinical risk assessment**. It must not be interpreted as patient prognosis, urgency, or treatment guidance. The class probability and MC Dropout dispersion are model outputs for research inspection only.
 
 - **Not a diagnostic system:** this project is an experimental research/demo implementation. It is not a validated medical device and must not be used to diagnose, triage, or guide treatment.
 - **Single-slice input:** the current app analyses one 2D MRI image at a time; it does not interpret a complete volumetric MRI study or patient history.
